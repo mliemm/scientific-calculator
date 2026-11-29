@@ -15,6 +15,11 @@ android/build/
 android/app/build/
 android/local.properties
 
+# Release signing
+*.jks
+*.keystore
+keystore.properties
+
 # AI planning notes (never commit)
 docs/superpowers/
 .superpowers/
