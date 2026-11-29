@@ -1,0 +1,48 @@
+name: Android nightly
+
+# Builds the release APK on every change to the Android app and publishes it as a prerelease. The
+# build number is the unix time of the build, which the app reads from BuildConfig to compare
+# releases, so it is passed as -PbuildNumber rather than a version name.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - ".github/workflows/android-nightly.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-nightly
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      build_number: ${{ steps.version.outputs.build_number }}
+    steps:
+      - id: version
+        name: Stamp the build
+        run: |
+          set -euo pipefail
+          epoch=$(date -u +%s)
+          echo "tag=nightly-$(date -u +%Y%m%d)-${epoch}" >> "$GITHUB_OUTPUT"
+          echo "build_number=${epoch}" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: version
+    uses: mliemm/kit/.github/workflows/android-release.yml@v0.22.0
+    with:
+      working_directory: android
+      variant: Release
+      gradle_args: -PbuildNumber=${{ needs.version.outputs.build_number }}
+      release_tag: ${{ needs.version.outputs.tag }}
+      release_title: Scientific Calculator nightly ${{ needs.version.outputs.tag }}
+      prerelease: true
+    secrets: inherit
