@@ -7,14 +7,15 @@
     "node": ">=24.0.0"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
     "astro": "astro",
+    "build": "astro build",
     "check": "astro check",
-    "test": "vitest run",
+    "dev": "astro dev",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
     "lint": "oxlint",
-    "format": "oxfmt ."
+    "preview": "astro preview",
+    "test": "vitest run"
   },
   "dependencies": {
     "@mliemm/kit": "https://github.com/mliemm/kit/archive/refs/tags/v0.15.0.tar.gz",
@@ -31,5 +32,8 @@
     "typescript": "^6.0.3",
     "vitest": "^4.1.9"
   },
-  "trustedDependencies": ["sharp", "esbuild"]
+  "trustedDependencies": [
+    "sharp",
+    "esbuild"
+  ]
 }
