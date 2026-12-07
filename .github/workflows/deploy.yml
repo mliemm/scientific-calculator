@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: mliemm/kit/.github/workflows/deploy-pages.yml@v0.27.0
+    uses: mliemm/kit/.github/workflows/deploy-pages.yml@v0.28.0
     with:
       project: scientific-calculator
       working_directory: landing
